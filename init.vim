@@ -6,7 +6,7 @@
 
 "Basics:
 set nu
-syntax on
+"syntax on
 set splitbelow
 set mouse=a
 set undofile
@@ -22,9 +22,9 @@ let mapleader = ' '
 "Disables spacebar in normal mode, to allow for easier leader key usage
 noremap <Space> <NOP> 
 
-noremap ö :
+"noremap ö :
 noremap ä }
-noremap Ä {
+noremap ö {
 
 "Allows easy switching between splits
 noremap <leader>h <c-w>h
@@ -43,9 +43,10 @@ noremap <leader>sh :split<CR><c-w>l
 noremap <leader>gg :Goyo<CR> :set linebreak<CR>
 noremap <leader>gd :Goyo<CR> :set nolinebreak<CR>
 
-"Plug-ins:
+"Plugins:
 call plug#begin('~/.vim/plugged')
 Plug 'tpope/vim-sensible'
+Plug 'tpope/vim-commentary'
 Plug 'vim-airline/vim-airline'
 Plug 'sheerun/vim-polyglot'
 Plug 'junegunn/goyo.vim'
@@ -57,6 +58,8 @@ call plug#end()
 let g:gruvbox_material_background = 'medium'
 colorscheme gruvbox-material
 let g:airline_theme = "gruvbox_material"
+let g:airline#extensions#wordcount#enabled = 1
+let g:airline#extensions#wordcount#filetypes = '\vasciidoc|help|mail|markdown|markdown.pandoc|org|rst|tex|text'
 
 "Miscellaneous:
 "translates W to w in exec mode to prevent annoying error
