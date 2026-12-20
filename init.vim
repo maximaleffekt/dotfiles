@@ -16,6 +16,9 @@ set termguicolors
 set ignorecase
 set smartcase
 
+autocmd BufRead,BufNewFile *.typ setfiletype typst
+
+set completeopt=menu,menuone,noselect
 "Shortcuts:
 let mapleader = ' '
 
@@ -25,6 +28,8 @@ noremap <Space> <NOP>
 "noremap ö :
 noremap ä }
 noremap ö {
+
+noremap U <c-r>
 
 "Allows easy switching between splits
 noremap <leader>h <c-w>h
@@ -51,6 +56,10 @@ Plug 'vim-airline/vim-airline'
 Plug 'sheerun/vim-polyglot'
 Plug 'junegunn/goyo.vim'
 Plug 'sainnhe/gruvbox-material'
+Plug 'phanen/vbi.nvim'
+Plug 'MeanderingProgrammer/render-markdown.nvim'
+Plug 'neovim/nvim-lspconfig'
+Plug 'NStefan002/screenkey.nvim'
 call plug#end()
 
 "Gruvbox:
@@ -72,3 +81,17 @@ augroup VCenterCursor
   au BufEnter,WinEnter,WinNew,VimResized *,*.*
         \ let &scrolloff=winheight(win_getid())/4
 augroup END
+
+"Lua Stuff:
+lua << EOF
+vim.lsp.enable("tinymist")
+vim.lsp.enable("pyright")
+vim.diagnostic.enable(true)
+vim.diagnostic.config({
+        virtual_lines = true,
+      })
+vim.keymap.set('n','<leader>d', function() vim.diagnostic.open_float() end)
+vim.keymap.set('n','<leader>f', function() vim.lsp.buf.format() end)
+ 
+EOF
+set signcolumn=yes
