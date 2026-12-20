@@ -12,6 +12,17 @@ function wcn(){
 	cat $1 | sed '/^\s*#/d;/^\s*$/d' | wc -l
 }
 
+function fcd() {
+	a=$(pwd)
+	cd
+	b="$(fzf | rev | cut  -f2- -d "/" | rev)"
+	if [ -n "$b" ]; then
+		cd $b
+	else
+		cd $a
+	fi
+}
+
 export EDITOR="nvim"
 export PATH=$PATH:~/scripts
 export PATH=$PATH:/Users/max/.local/bin
