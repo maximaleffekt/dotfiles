@@ -1,12 +1,7 @@
-"                            _)            
-"  __ \    _ \   _ \ \ \   /  |  __ `__ \  
-"  |   |   __/  (   | \ \ /   |  |   |   | 
-" _|  _| \___| \___/   \_/   _| _|  _|  _| 
-" Maximaleffekt's neovim configuration file
+"Max' neovim config
 
-"Basics:
+"Setting Options:
 set nu
-"syntax on
 set splitbelow
 set mouse=a
 set undofile
@@ -15,20 +10,17 @@ set clipboard=unnamedplus
 set termguicolors
 set ignorecase
 set smartcase
+set signcolumn=yes "relevant for lsp integration
+set completeopt=menu,menuone,noinsert
 
-autocmd BufRead,BufNewFile *.typ setfiletype typst
-
-set completeopt=menu,menuone,noselect
 "Shortcuts:
 let mapleader = ' '
 
 "Disables spacebar in normal mode, to allow for easier leader key usage
 noremap <Space> <NOP> 
 
-"noremap ö :
 noremap ä }
 noremap ö {
-
 noremap U <c-r>
 
 "Allows easy switching between splits
@@ -38,7 +30,7 @@ noremap <leader>k <c-w>k
 noremap <leader>l <c-w>l
 
 "Disables highlighting from searches when pressing escape
-map <esc> <esc>:nohlsearch<CR>
+map <esc> <esc>:noh<CR>
 
 "Quickly creates split
 noremap <leader>sv :vsplit<CR><c-w>l
@@ -47,6 +39,15 @@ noremap <leader>sh :split<CR><c-w>l
 "Toggles various plugins
 noremap <leader>gg :Goyo<CR> :set linebreak<CR>
 noremap <leader>gd :Goyo<CR> :set nolinebreak<CR>
+
+"Opens DiffOrig
+noremap <leader>w :DiffOrig<CR>
+
+"Quickly open this file
+noremap <leader>c :vsplit $MYVIMRC<CR>
+
+noremap <leader>d :lua vim.diagnostic.open_float()<CR>
+noremap <leader>f :lua vim.lsp.buf.format()<CR>
 
 "Plugins:
 call plug#begin('~/.vim/plugged')
@@ -63,7 +64,6 @@ Plug 'NStefan002/screenkey.nvim'
 call plug#end()
 
 "Gruvbox:
-"set background=dark
 let g:gruvbox_material_background = 'medium'
 colorscheme gruvbox-material
 let g:airline_theme = "gruvbox_material"
@@ -74,6 +74,9 @@ let g:airline#extensions#wordcount#filetypes = '\vasciidoc|help|mail|markdown|ma
 "translates W to w in exec mode to prevent annoying error
 "https://stackoverflow.com/questions/3878692/how-to-create-an-alias-for-a-command-in-vim
 cnoreabbrev <expr> W ((getcmdtype() is# ':' && getcmdline() is# 'W')?('w'):('W'))
+
+"Associate .typ ending with typst
+autocmd BufRead,BufNewFile *.typ setfiletype typst
 
 "Set scrolloff to 25% of the window height. Thanks koala#8944
 augroup VCenterCursor
@@ -86,12 +89,24 @@ augroup END
 lua << EOF
 vim.lsp.enable("tinymist")
 vim.lsp.enable("pyright")
+
 vim.diagnostic.enable(true)
 vim.diagnostic.config({
         virtual_lines = true,
       })
-vim.keymap.set('n','<leader>d', function() vim.diagnostic.open_float() end)
-vim.keymap.set('n','<leader>f', function() vim.lsp.buf.format() end)
- 
+
+-- vim.keymap.set('n','<leader>d', function() vim.diagnostic.open_float() end)
+-- vim.keymap.set('n','<leader>f', function() vim.lsp.buf.format() end)
+
+vim.api.nvim_create_autocmd('LspAttach', { -- taken straight from :h lsp-attach
+  group = vim.api.nvim_create_augroup('my.lsp'),
+  callback = function(ev)
+    local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
+    if client:supports_method('textDocument/completion') then
+      local chars = {}; for i = 32, 126 do table.insert(chars, string.char(i)) end
+      client.server_capabilities.completionProvider.triggerCharacters = chars
+      vim.lsp.completion.enable(true, client.id, ev.buf, {autotrigger = true})
+    end
+  end,
+})
 EOF
-set signcolumn=yes
