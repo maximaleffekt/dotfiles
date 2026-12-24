@@ -9,3 +9,4 @@ macos-titlebar-style = tabs
 macos-icon = official
 auto-update = off
 shell-integration-features = ssh-env
+#macos-option-as-alt = left
