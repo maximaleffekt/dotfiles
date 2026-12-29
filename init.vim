@@ -46,8 +46,32 @@ noremap <leader>w :DiffOrig<CR>
 "Quickly open this file
 noremap <leader>c :vsplit $MYVIMRC<CR>
 
+if has('nvim')
+"Toggle multicursor follow mode
+noremap <leader>q q=
+
 noremap <leader>d :lua vim.diagnostic.open_float()<CR>
 noremap <leader>f :lua vim.lsp.buf.format()<CR>
+
+autocmd TextYankPost * silent! lua vim.hl.hl_op {higroup='Visual', timeout=300}
+autocmd TextPutPost  * silent! lua vim.hl.hl_op {higroup='Visual', timeout=300}
+endif
+
+"Miscellaneous:
+
+"translates W to w in exec mode to prevent annoying error
+"https://stackoverflow.com/questions/3878692/how-to-create-an-alias-for-a-command-in-vim
+cnoreabbrev <expr> W ((getcmdtype() is# ':' && getcmdline() is# 'W')?('w'):('W'))
+
+"Set scrolloff to 25% of the window height. Thanks koala#8944
+augroup VCenterCursor
+  au!
+  au BufEnter,WinEnter,WinNew,VimResized *,*.*
+        \ let &scrolloff=winheight(win_getid())/4
+augroup END
+
+"Associate .typ ending with typst
+autocmd BufRead,BufNewFile *.typ setfiletype typst
 
 "Plugins:
 call plug#begin('~/.vim/plugged')
@@ -70,22 +94,8 @@ let g:airline_theme = "gruvbox_material"
 let g:airline#extensions#wordcount#enabled = 1
 let g:airline#extensions#wordcount#filetypes = '\vasciidoc|help|mail|markdown|markdown.pandoc|org|rst|tex|text'
 
-"Miscellaneous:
-"translates W to w in exec mode to prevent annoying error
-"https://stackoverflow.com/questions/3878692/how-to-create-an-alias-for-a-command-in-vim
-cnoreabbrev <expr> W ((getcmdtype() is# ':' && getcmdline() is# 'W')?('w'):('W'))
-
-"Associate .typ ending with typst
-autocmd BufRead,BufNewFile *.typ setfiletype typst
-
-"Set scrolloff to 25% of the window height. Thanks koala#8944
-augroup VCenterCursor
-  au!
-  au BufEnter,WinEnter,WinNew,VimResized *,*.*
-        \ let &scrolloff=winheight(win_getid())/4
-augroup END
-
 "Lua Stuff:
+if has('nvim')
 lua << EOF
 vim.lsp.enable("tinymist")
 vim.lsp.enable("pyright")
@@ -110,3 +120,4 @@ vim.api.nvim_create_autocmd('LspAttach', { -- taken straight from :h lsp-attach
   end,
 })
 EOF
+endif
