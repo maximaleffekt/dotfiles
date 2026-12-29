@@ -11,13 +11,9 @@ vicmd_symbol = "[ ](bold green)"
 [directory]
 disabled = false
 truncation_symbol = ".../"
-
-[git_status]
-disabled = false
+truncation_length = 2
 
 [hostname]
-disabled = true
-ssh_only = false
 format = "[@$hostname](bold white) in "
 
 [line_break]
@@ -28,6 +24,8 @@ disabled = true
 
 [python]
 python_binary = ["python3", "python"]
+disabled = false
+version_format = ""
 
 [shell]
 fish_indicator = "f"
@@ -39,6 +37,4 @@ disabled = true
 disabled = false
 
 [username]
-show_always = true
-#format = "[$user](white bold)"
-format = "[$user](cyan bold) in "
+format = " [$user](cyan bold)"
