@@ -5,8 +5,7 @@ add_newline = true
 [character]                            # The name of the module we are configuring is "character"
 #success_symbol = "[ ➜](bold green)"     # The "success_symbol" segment is being set to "➜" with the color "bold green"
 success_symbol = "[ ](bold green)"     # The "success_symbol" segment is being set to "➜" with the color "bold green"
-error_symbol = "[ ](bold red)"
-vicmd_symbol = "[ ](bold green)"
+error_symbol = "[ ](bold red)"
 
 [directory]
 disabled = false
@@ -14,10 +13,10 @@ truncation_symbol = ".../"
 truncation_length = 2
 
 [hostname]
-format = "[@$hostname](bold white) in "
+format = "[$ssh_symbol$hostname](bold white) in "
 
 [line_break]
-disabled = true
+disabled = false
 
 [package]
 disabled = true
@@ -27,14 +26,9 @@ python_binary = ["python3", "python"]
 disabled = false
 version_format = ""
 
-[shell]
-fish_indicator = "f"
-zsh_indicator = "z"
-bash_indicator = "b"
-disabled = true
-
 [status]
 disabled = false
 
 [username]
-format = " [$user](cyan bold)"
+show_always = true
+format = "[$user](cyan bold) in "
