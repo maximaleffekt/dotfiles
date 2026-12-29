@@ -10,3 +10,5 @@ macos-icon = official
 auto-update = off
 shell-integration-features = ssh-env
 #macos-option-as-alt = left
+unfocused-split-opacity = 0.9
+mouse-hide-while-typing = true
